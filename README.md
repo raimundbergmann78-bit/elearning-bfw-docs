@@ -4,12 +4,13 @@ Statische Vorschau der E-Learning-Plattform für die Basisausbildung am BFW Nür
 
 - Lernbereich mit den vier Ausbildungsbereichen als Kacheln
 - Kategorieseiten mit Nuggets und Player
-- Projektunterlagen und Checkliste als PDF – über die Kachel „Hoch, Hass, Bergmann“
+- Komplette Abgabe für den Lehrer (Stand 03.12.2026) über die Kachel „Hoch, Hass, Bergmann“: Ordner `abgabe/` (gleich wie der Abgabe-Ordner) und als ZIP in `download/`
 - Verwaltung als Screenshot-Vorschau (Login, Kategorien/Nuggets, Upload)
-- Präsentationsvideo: deutsch 7:59 Minuten, englisch 7:22 Minuten, mit Ton (Stand 26.11.2026)
+- Präsentationsvideo: deutsch 8:07 Minuten (Stand 01.12.2026), englisch 7:22 Minuten (Stand 26.11.2026), mit Ton
 - Quiz zur Präsentation: Fragen mit Antworten zum Wählen, farbig nach Teil (Hoch blau, Hass orange, Bergmann grün) – alle beantworten alle Fragen
 
 Seite: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/
+Abgabe: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/unterlagen.html
 Video: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/video.html
 Quiz: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/quiz.html
 

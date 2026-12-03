@@ -1,0 +1,89 @@
+PROJEKTABGABE – E-LEARNING-PLATTFORM BFW
+==================================================================
+
+Projekt:       Interne E-Learning-Plattform für die Basisausbildung am BFW Nürnberg
+               (Bildkacheln, iSpring-Lernmodule "Nuggets", Admin-Verwaltung)
+Projektgruppe: Hoch, Hass, Bergmann
+Ausbildung:    Fachinformatiker Anwendungsentwicklung (FIAE) – Projektwoche
+Abgabe an:     Gülbahar, Lange (Ausbilder)
+Stand:         03.12.2026
+
+
+INHALT DER ABGABE
+------------------------------------------------------------------
+
+00_Wegweiser_und_Installation_fuer_Lehrer.pdf
+                                              Was liegt wo (Abgabe, GitHub), Zugang,
+                                              Installation mit Docker oder XAMPP
+
+01_Projektantrag
+   01_Projektantrag_Hoch_Hass_Bergmann.pdf    Projektantrag
+   Lastenheft_Version_1.0.pdf                 Lastenheft (Vorgabe des Auftraggebers)
+
+02_Projektdokumentation
+   02_Projektdokumentation_Hoch_Hass_Bergmann.pdf
+                                              Projektdokumentation (Hauptdokument),
+                                              Aufgabenverteilung im Team: Kapitel 1.6
+   08_Anforderungsliste_Hoch_Hass_Bergmann.pdf
+                                              Anforderungen und Abnahmekriterien
+
+03_Testprotokoll
+   04_Testprotokoll.pdf                       Testfälle T01–T21 mit Ergebnissen,
+                                              letzter vollständiger Testlauf 01.12.2026
+   Nachweise/                                 Screenshots als Testnachweis
+                                              (automatische Tests, iSpring-Paket,
+                                              Browsertest Chrome/Firefox/Edge)
+   Ergebnis: 20 von 21 Testfällen bestanden.
+   T01 (Aufruf von einem zweiten Rechner im BFW-Netz) ist offen: Der Zugang
+   zum Testserver im BFW-Netz wurde der Projektgruppe nicht bereitgestellt.
+   Die Anwendung ist dafür vorbereitet (siehe Installationsanleitung und
+   Checkliste BFW), T01 kann nach der Installation ohne Änderung am Code
+   durchgeführt werden.
+
+04_Anleitungen
+   03_Bedienungsanleitung_Admin.pdf           Benutzerhandbuch für den Admin
+   Installationsanleitung.pdf                 Installation für die BFW-IT
+   07_Checkliste_BFW_ausgefuellt.pdf          Übergabe-Checkliste (Server, Abnahme)
+
+05_Praesentation
+   06_Praesentation_Hoch_Hass_Bergmann.pdf    Präsentation als PDF
+   06_Praesentation_Hoch_Hass_Bergmann.pptx   Präsentation (Sprechertexte in den Notizen)
+   12_Praesentationsvideo_Hoch_Hass_Bergmann.mp4
+                                              Präsentation als Video mit Sprecher (ca. 8 Min.)
+
+06_Quellcode
+   Quellcode_E-Learning_Plattform.zip         Vollständiger Quellcode (PHP, SQL, Tests);
+                                              jede Datei nennt im Kopf ihren Autor
+
+   Zusätzlich auf GitHub (privat; Herr Gülbahar, GitHub-Name SinanGuelbahar,
+   ist eingeladen – Einladung einmal annehmen):
+   - https://github.com/raimundbergmann78-bit/projekt_Schule_eLearning
+     Einstieg für Lehrer: Docker-Paket zum Ausprobieren beider Plattformen,
+     Präsentationen, Unterlagen je Teammitglied
+   - https://github.com/raimundbergmann78-bit/elearning-BFW
+     Quellcode der Schulversion mit vollständigem Git-Verlauf
+
+07_Anhang
+   Diagramme/                                 Use-Case, ERM, Tabellenmodell, Klassen-
+                                              diagramm, Architektur, Ablauf ZIP-Upload,
+                                              Wireframe, Mockup, Datenbankschema (SQL)
+   Screenshots/                               Screenshots der fertigen Anwendung
+
+
+PLATTFORM STARTEN (lokal, XAMPP / PHP 8.2)
+------------------------------------------------------------------
+Quellcode_E-Learning_Plattform.zip entpacken, dann im Ordner "elearning":
+   - Plattform_starten.bat doppelklicken
+   - oder Schritte aus README.md bzw. doku/Installation.md ausführen
+Beim ersten Start richtet Plattform_starten.bat Datenbank und Admin-Zugang ein
+(Benutzername: admin, Passwort selbst festlegen, mindestens 10 Zeichen).
+
+
+PLATTFORM STARTEN MIT DOCKER (ohne XAMPP, nur Docker Desktop nötig)
+------------------------------------------------------------------
+Im Repository projekt_Schule_eLearning, Ordner
+"Docker_E-Learning_Plattformen_fuer_Lehrer":
+   docker compose up -d --build
+Schulversion:    http://localhost:8081   Benutzer admin       Passwort Demo-Passwort-2026
+Komplettversion: http://localhost:8082   Benutzer demo.admin  Passwort Demo-Passwort-2026
+Beenden: docker compose down. Ausführlich: 00_Wegweiser_und_Installation_fuer_Lehrer.pdf
