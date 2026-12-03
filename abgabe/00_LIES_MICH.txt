@@ -44,6 +44,10 @@ INHALT DER ABGABE
    03_Bedienungsanleitung_Admin.pdf           Benutzerhandbuch für den Admin
    Installationsanleitung.pdf                 Installation für die BFW-IT
    07_Checkliste_BFW_ausgefuellt.pdf          Übergabe-Checkliste (Server, Abnahme)
+   Technisches_Handbuch_Hoch_Hass_Bergmann.pdf
+                                              Technisches Handbuch: was wir gemacht
+                                              haben, Architektur, Datenbank, Module,
+                                              Abläufe, Sicherheit, Betrieb, Tests
 
 05_Praesentation
    06_Praesentation_Hoch_Hass_Bergmann.pdf    Präsentation als PDF
