@@ -48,6 +48,14 @@
 
 .optionen { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
 
+/* Auswahl der Fragen (Präsentation / Technik-Fachgespräch) */
+.auswahl { border: 1px solid var(--linie); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px;
+  display: grid; gap: 6px; }
+.auswahl legend { font-weight: 700; padding: 0 6px; }
+.auswahl label { cursor: pointer; }
+.thema-zeile { --teil: var(--blau); }
+.thema-name { font-weight: 600; font-size: 14px; }
+
 @media (max-width: 700px) {
   .quiz-frage { font-size: 18px; }
   .antwort { font-size: 15px; }

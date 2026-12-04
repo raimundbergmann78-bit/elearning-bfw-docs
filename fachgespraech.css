@@ -1,0 +1,54 @@
+/* Lernseite Technik-Fachgespräch – Farben je Teil wie im Quiz: Hoch blau, Hass orange, Bergmann grün */
+.fg-inhalt { background: var(--karte); border-radius: 12px; box-shadow: var(--schatten); padding: 14px 20px; margin: 0 0 22px; }
+.fg-inhalt ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+.fg-inhalt li { margin: 2px 0; break-inside: avoid; }
+
+.fg h2 { margin: 34px 0 6px; padding-top: 6px; border-top: 3px solid var(--linie); }
+.fg h3 { margin: 20px 0 6px; font-size: 17px; }
+.fg p, .fg li { line-height: 1.5; }
+
+.fg table { width: 100%; border-collapse: collapse; background: var(--karte); border-radius: 10px; overflow: hidden;
+  box-shadow: var(--schatten); margin: 10px 0 14px; font-size: 15px; }
+.fg th, .fg td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linie); }
+.fg th { background: var(--blau); color: #fff; font-weight: 600; }
+.fg tr:last-child td { border-bottom: 0; }
+.fg code { font-size: 13.5px; background: var(--bg); border: 1px solid var(--linie); border-radius: 5px; padding: 0 4px; }
+
+.merke { border-left: 6px solid var(--teil, var(--blau)); background: color-mix(in srgb, var(--teil, var(--blau)) 10%, var(--karte));
+  border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; }
+.merke strong:first-child { display: block; margin-bottom: 2px; }
+.achtung { --teil: var(--rot); }
+
+.wer { display: inline-block; background: var(--teil); color: #fff; font-size: 12px; font-weight: 700;
+  border-radius: 5px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+
+.fragen { display: grid; gap: 8px; margin: 10px 0 16px; }
+.fragen details { background: var(--karte); border-left: 6px solid var(--teil); border-radius: 8px;
+  box-shadow: var(--schatten); padding: 0 14px; }
+.fragen summary { cursor: pointer; font-weight: 600; padding: 10px 0; list-style-position: outside; }
+.fragen details[open] summary { border-bottom: 1px solid var(--linie); margin-bottom: 8px; }
+.fragen details > div { padding: 0 0 12px; }
+
+.spick { counter-reset: spick; list-style: none; padding: 0; display: grid; gap: 6px; }
+.spick li { counter-increment: spick; background: var(--karte); border-radius: 8px; box-shadow: var(--schatten);
+  padding: 8px 12px 8px 44px; position: relative; border-left: 6px solid var(--teil, var(--blau)); }
+.spick li::before { content: counter(spick); position: absolute; left: 12px; top: 8px; font-weight: 800; color: var(--teil, var(--blau)); }
+
+.bild-svg { background: var(--karte); border-radius: 12px; box-shadow: var(--schatten); padding: 10px; margin: 10px 0 14px; }
+.bild-svg svg { width: 100%; height: auto; display: block; color: var(--text); }
+
+.knopf-zeile { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+
+@media (max-width: 700px) {
+  .fg-inhalt ol { columns: 1; }
+  .fg table { font-size: 14px; }
+  .fg th, .fg td { padding: 6px 7px; }
+}
+
+@media print {
+  .kopfzeile, footer, .knopf-zeile, .zurueck { display: none; }
+  .fragen details { break-inside: avoid; }
+  .fg h2 { break-after: avoid; }
+  .fg table, .merke, .bild-svg { break-inside: avoid; }
+  body { background: #fff; }
+}

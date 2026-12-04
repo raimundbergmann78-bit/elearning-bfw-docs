@@ -11,6 +11,16 @@
   var BUCHSTABEN = ["A", "B", "C", "D"];
   var SPEICHER = "bfwQuizBestwert";
 
+  // Welche Fragen geübt werden: alle, nur die Präsentation oder nur das Technik-Fachgespräch (Fragen mit „thema“)
+  var AUSWAHL = {
+    alle:          { name: "Alle Fragen",                filter: function () { return true; } },
+    praesentation: { name: "Präsentation (Folien 1–16)", filter: function (f) { return !f.thema; } },
+    technik:       { name: "Technik-Fachgespräch",       filter: function (f) { return !!f.thema; } }
+  };
+  var THEMEN = ["Sprachen", "Frameworks", "Templates", "Verbindung", "Tests", "Serverausfall", "Sicherheit"];
+  var auswahl = new URLSearchParams(location.search).get("auswahl");
+  if (!AUSWAHL.hasOwnProperty(auswahl)) auswahl = "alle";
+
   var alleFragen = window.QUIZ_FRAGEN;
   var bereich = document.getElementById("quiz");
   var runde = [];       // Fragen dieser Runde mit gemischten Antworten
@@ -45,8 +55,17 @@
     return z;
   }
 
-  function bestwert() {
-    try { return JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { return null; }
+  function fragenDerAuswahl(name) {
+    return alleFragen.filter(AUSWAHL[name].filter);
+  }
+
+  // Bestwert je Auswahl; „alle“ behält den bisherigen Schlüssel
+  function speicherName(name) {
+    return name === "alle" ? SPEICHER : SPEICHER + "_" + name;
+  }
+
+  function bestwert(name) {
+    try { return JSON.parse(localStorage.getItem(speicherName(name))); } catch (e) { return null; }
   }
 
   // ---------- Startseite ----------
@@ -55,15 +74,31 @@
     var karte = el("div", "quiz-karte");
     karte.appendChild(el("h2", null, "So funktioniert’s"));
     karte.appendChild(el("p", null,
-      "Jeder von uns muss das ganze Projekt kennen – darum beantwortet jeder alle " + alleFragen.length +
-      " Fragen. Die Farbe zeigt, wessen Thema die Frage ist."));
+      "Jeder von uns muss das ganze Projekt kennen – darum beantwortet jeder alle Fragen. " +
+      "Die Farbe zeigt, wessen Thema die Frage ist."));
 
     var legende = el("div", "legende");
     var z = anzahlJeTeil(alleFragen);
     REIHENFOLGE.forEach(function (t) {
-      legende.appendChild(marke(t, TEILE[t].folien + " · " + z[t] + " Fragen"));
+      legende.appendChild(marke(t, z[t] + " Fragen"));
     });
     karte.appendChild(legende);
+
+    var gruppe = el("fieldset", "auswahl");
+    gruppe.appendChild(el("legend", null, "Welche Fragen?"));
+    Object.keys(AUSWAHL).forEach(function (name) {
+      var wahl = el("label");
+      var knopf = el("input"); knopf.type = "radio"; knopf.name = "auswahl"; knopf.value = name;
+      knopf.checked = name === auswahl;
+      knopf.addEventListener("change", function () { auswahl = name; zeigeBestwert(); });
+      wahl.appendChild(knopf);
+      wahl.appendChild(document.createTextNode(" " + AUSWAHL[name].name + " (" + fragenDerAuswahl(name).length + ")"));
+      gruppe.appendChild(wahl);
+    });
+    karte.appendChild(gruppe);
+    karte.appendChild(el("p", "hinweis",
+      "Technik-Fachgespräch: Sprachen, Frameworks, Templates, wie alles verbunden ist, Tests, Serverausfall und Sicherheit. " +
+      "Zum Nachlesen: Seite „Fachgespräch“ im Menü."));
 
     karte.appendChild(el("p", "hinweis",
       "Antwort anklicken oder Taste 1–4 bzw. A–D drücken. Weiter mit Enter. Nach jeder Antwort kommt eine kurze Erklärung."));
@@ -76,12 +111,17 @@
     opt.appendChild(label);
     karte.appendChild(opt);
 
-    var b = bestwert();
-    if (b) karte.appendChild(el("p", "hinweis", "Dein bestes Ergebnis auf diesem Gerät: " + b.richtig + " von " + b.gesamt + " (" + b.datum + ")"));
+    var bestZeile = el("p", "hinweis");
+    karte.appendChild(bestZeile);
+    function zeigeBestwert() {
+      var b = bestwert(auswahl);
+      bestZeile.textContent = b ? "Dein bestes Ergebnis („" + AUSWAHL[auswahl].name + "“) auf diesem Gerät: " + b.richtig + " von " + b.gesamt + " (" + b.datum + ")" : "";
+    }
+    zeigeBestwert();
 
     var fuss = el("div", "quiz-fuss");
     var start = el("button", "knopf primaer", "Quiz starten");
-    start.addEventListener("click", function () { starteRunde(alleFragen, box.checked); });
+    start.addEventListener("click", function () { starteRunde(fragenDerAuswahl(auswahl), box.checked); });
     fuss.appendChild(start);
     karte.appendChild(fuss);
     bereich.appendChild(karte);
@@ -187,11 +227,11 @@
     var gesamt = ergebnisse.length;
     var prozent = Math.round(richtig / gesamt * 100);
 
-    if (gesamt === alleFragen.length) {
-      var b = bestwert();
+    if (gesamt === fragenDerAuswahl(auswahl).length) {
+      var b = bestwert(auswahl);
       if (!b || richtig > b.richtig) {
         try {
-          localStorage.setItem(SPEICHER, JSON.stringify({ richtig: richtig, gesamt: gesamt, datum: new Date().toLocaleDateString("de-DE") }));
+          localStorage.setItem(speicherName(auswahl), JSON.stringify({ richtig: richtig, gesamt: gesamt, datum: new Date().toLocaleDateString("de-DE") }));
         } catch (e) { /* privater Modus: Bestwert wird nicht gespeichert */ }
       }
     }
@@ -221,6 +261,27 @@
     });
     karte.appendChild(zeilen);
 
+    // Technik-Fragen zusätzlich nach Thema auswerten: zeigt, welches Thema noch sitzen muss
+    var themenZeilen = el("div", "teil-zeilen");
+    THEMEN.forEach(function (thema) {
+      var vomThema = ergebnisse.filter(function (e) { return e.frage.thema === thema; });
+      if (!vomThema.length) return;
+      var ok = vomThema.filter(function (e) { return e.richtig; }).length;
+      var zeile = el("div", "teil-zeile thema-zeile");
+      zeile.appendChild(el("span", "thema-name", thema));
+      var balken = el("div", "balken");
+      var fuell = el("div");
+      fuell.style.width = (ok / vomThema.length * 100) + "%";
+      balken.appendChild(fuell);
+      zeile.appendChild(balken);
+      zeile.appendChild(el("span", "zahl", ok + " / " + vomThema.length));
+      themenZeilen.appendChild(zeile);
+    });
+    if (themenZeilen.childNodes.length) {
+      karte.appendChild(el("h3", null, "Technik nach Thema"));
+      karte.appendChild(themenZeilen);
+    }
+
     var falsche = ergebnisse.filter(function (e) { return !e.richtig; });
     if (falsche.length) {
       karte.appendChild(el("h3", null, "Diese Fragen solltest du noch üben"));
@@ -243,8 +304,8 @@
       });
       fuss.appendChild(nochmal);
     }
-    var neu = el("button", "knopf" + (falsche.length ? "" : " primaer"), "Alle Fragen neu starten");
-    neu.addEventListener("click", function () { starteRunde(alleFragen, true); });
+    var neu = el("button", "knopf" + (falsche.length ? "" : " primaer"), "Neu starten: " + AUSWAHL[auswahl].name);
+    neu.addEventListener("click", function () { starteRunde(fragenDerAuswahl(auswahl), true); });
     fuss.appendChild(neu);
     var zurueck = el("button", "knopf", "Zur Startseite des Quiz");
     zurueck.addEventListener("click", zeigeStart);

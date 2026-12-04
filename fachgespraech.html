@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4E79">
+<title>Fachgespräch Technik – BFW E-Learning</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=4">
+<link rel="stylesheet" href="quiz.css?v=2">
+<link rel="stylesheet" href="fachgespraech.css?v=1">
+</head>
+<body>
+<header class="kopfzeile">
+  <a class="logo" href="index.html?v=3"><img src="assets/logo-kopf.svg" alt="BFW E-Learning – zur Startseite"></a>
+  <nav aria-label="Hauptmenü">
+    <a href="index.html?v=3" class="">Lernbereich</a>
+    <a href="verwaltung.html?v=3" class="">Verwaltung</a>
+    <a href="unterlagen.html?v=12" class="">Unterlagen</a>
+    <a href="video.html?v=10" class="">Video</a>
+    <a href="quiz.html?v=2" class="">Quiz</a>
+    <a href="fachgespraech.html?v=1" class="aktiv">Fachgespräch</a>
+  </nav>
+</header>
+<main>
+<div class="schmal fg">
+  <a class="zurueck" href="index.html?v=3">← Zurück zur Übersicht</a>
+  <h1>Fachgespräch Technik</h1>
+  <p class="unterzeile">E-Learning-Plattform BFW · Hoch, Hass, Bergmann · Stand 04.12.2026 · Quelle: Quellcode, Technisches Handbuch, Testprotokoll</p>
+
+  <div class="merke">
+    <strong>Worum geht es?</strong>
+    Bei der Präsentation der anderen Gruppe hat sich niemand für den Code interessiert. Gefragt wurde:
+    welche <b>Programmiersprachen</b>, welche <b>Frameworks</b> im Front- und Backend, welche <b>Templates</b>,
+    <b>wie, wann und was getestet</b> wurde, was bei einem <b>Serverausfall</b> passiert, welche <b>Sicherheitsvorkehrungen</b>
+    es gegen Angriffe von außen gibt und <b>wie alles miteinander verbunden</b> ist. Genau das steht hier – für jeden von uns.
+    Die Farbe zeigt, wessen Thema es ist: <span class="wer teil-hoch">Hoch</span> <span class="wer teil-hass">Hass</span> <span class="wer teil-bergmann">Bergmann</span>.
+    Antworten können muss trotzdem jeder alles.
+  </div>
+
+  <div class="knopf-zeile">
+    <a class="knopf primaer" href="quiz.html?v=2&amp;auswahl=technik">Quiz: 48 Technik-Fragen üben</a>
+    <button type="button" class="knopf" id="alleAuf">Alle Antworten aufklappen</button>
+    <button type="button" class="knopf" id="alleZu">Alle zuklappen</button>
+    <a class="knopf" href="pdf/Fachgespraech_Technik_Hoch_Hass_Bergmann.pdf?v=1">Als PDF</a>
+  </div>
+
+  <nav class="fg-inhalt" aria-label="Inhalt">
+    <strong>Inhalt</strong>
+    <ol>
+      <li><a href="#spick">Spickzettel: 12 Sätze</a></li>
+      <li><a href="#sprachen">Programmiersprachen</a></li>
+      <li><a href="#frameworks">Frameworks</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#verbindung">Wie alles verbunden ist</a></li>
+      <li><a href="#tests">Tests: wie, wann, was</a></li>
+      <li><a href="#ausfall">Serverausfall</a></li>
+      <li><a href="#sicherheit">Sicherheit gegen Angriffe</a></li>
+      <li><a href="#nachfragen">Typische Nachfragen</a></li>
+      <li><a href="#fallen">Fallen in unseren Unterlagen</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================================================== 1 -->
+  <h2 id="spick">1. Spickzettel: 12 Sätze, die sitzen müssen</h2>
+  <ol class="spick">
+    <li class="teil-hass"><b>Backend:</b> PHP 8 ohne Framework auf Apache, Datenbank SQLite – eine einzige Datei.</li>
+    <li class="teil-hoch"><b>Frontend:</b> HTML5, eigenes CSS (Grid, Media Queries) und nur ein kleines JavaScript – kein React, kein Bootstrap.</li>
+    <li class="teil-hoch"><b>Templates:</b> keine Template-Engine. PHP selbst ist die Template-Sprache, der gemeinsame Rahmen kommt aus <code>src/layout.php</code>.</li>
+    <li class="teil-hass"><b>Aufbau:</b> klassische serverseitige Webanwendung: Browser → Apache → PHP → SQLite → fertiges HTML zurück.</li>
+    <li class="teil-hass"><b>Nur <code>public/</code> ist von außen erreichbar.</b> Logik (<code>src/</code>) und Datenbank (<code>daten/</code>) liegen daneben.</li>
+    <li class="teil-bergmann"><b>Tests:</b> 61 automatische Prüfungen in Python über HTTP, dazu 21 Testfälle T01–T21. 20 bestanden, T01 offen, weil der Testserver fehlt.</li>
+    <li class="teil-bergmann"><b>Wann:</b> begleitend zur Implementierung, Nachtests am 26.11., letzter kompletter Lauf am 01.12.2026 – 61 von 61.</li>
+    <li class="teil-hass"><b>Serverausfall:</b> Daten liegen als Dateien auf der Platte und sind nach dem Neustart wieder da. Ein halber Upload hinterlässt nie ein halbes Nugget (Transaktion).</li>
+    <li class="teil-bergmann"><b>Fehler:</b> Nutzer sehen nur eine kurze Meldung, Details stehen im Server-Log (<code>DEBUG = false</code>).</li>
+    <li class="teil-bergmann"><b>Sicherheit:</b> Passwort-Hash, Login-Sperre, Prepared Statements, <code>htmlspecialchars</code>, CSRF-Token, ZIP- und Bildprüfung, <code>.htaccess</code>, Sicherheits-Header.</li>
+    <li class="teil-bergmann"><b>Ehrlich:</b> Es gibt nur einen Server, HTTPS richtet die BFW-IT ein, Unit-Tests und automatische Backups sind Ausblick.</li>
+    <li class="teil-hoch"><b>Team:</b> gemeinsames Git-Repository auf GitHub, jede Datei nennt im Kopf ihren Autor.</li>
+  </ol>
+
+  <!-- ===================================================== 2 -->
+  <h2 id="sprachen">2. Programmiersprachen</h2>
+  <table>
+    <thead><tr><th>Wo</th><th>Sprache</th><th>Wofür bei uns</th><th>Datei(en)</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3"><b>Frontend</b><br>(im Browser)</td><td>HTML5</td><td>Seiten – PHP erzeugt sie auf dem Server</td><td><code>public/*.php</code></td></tr>
+      <tr><td>CSS3</td><td>Design: Kacheln im CSS-Grid, Media Queries für Handy, dunkles Design</td><td><code>assets/style.css</code></td></tr>
+      <tr><td>JavaScript</td><td>Nur kleine Hilfen in der Verwaltung: Dateigröße vorab prüfen, Kachel-Vorschau, Knopf beim Speichern sperren. <b>Alles geht auch ohne.</b></td><td><code>assets/app.js</code></td></tr>
+      <tr><td rowspan="3"><b>Backend</b><br>(auf dem Server)</td><td>PHP 8</td><td>Seiten bauen, Login, Prüfungen, Upload, Datenbankzugriff. Getestet mit 8.2.12, nötig ab 8.1</td><td><code>src/</code>, <code>public/</code>, <code>tools/</code></td></tr>
+      <tr><td>SQL (SQLite)</td><td>3 Tabellen, Fremdschlüssel, Index, Trigger</td><td><code>sql/schema.sql</code></td></tr>
+      <tr><td>Apache-Konfiguration</td><td>Upload-Ordner: kein PHP, keine Ordnerliste; <code>daten/</code> gesperrt</td><td><code>.htaccess</code></td></tr>
+      <tr><td rowspan="3"><b>Drumherum</b></td><td>Python 3</td><td>Automatische Tests, Testpakete erzeugen, Browser-Test mit Selenium</td><td><code>tests/*.py</code></td></tr>
+      <tr><td>Batch</td><td>Start unter Windows mit einem Doppelklick</td><td><code>Plattform_starten.bat</code></td></tr>
+      <tr><td>Dockerfile, YAML, Shell</td><td>Docker-Paket zum Ausprobieren ohne Installation</td><td><code>Dockerfile</code>, <code>docker-compose.yml</code>, <code>start.sh</code></td></tr>
+    </tbody>
+  </table>
+  <div class="merke teil-hoch"><strong>Und die Nuggets?</strong>
+    Die Lernmodule bringen ihr eigenes HTML5 und JavaScript mit – das hat iSpring aus der PowerPoint erzeugt, nicht wir.
+    Wir liefern sie unverändert aus.</div>
+
+  <!-- ===================================================== 3 -->
+  <h2 id="frameworks">3. Frameworks</h2>
+  <table>
+    <thead><tr><th>Bereich</th><th>Framework?</th><th>Was wir stattdessen benutzen</th></tr></thead>
+    <tbody>
+      <tr><td><b>Backend</b></td><td><b>Keins</b> (kein Laravel, kein Symfony)</td><td>Was in PHP eingebaut ist: <b>PDO</b> (Datenbank), <b>ZipArchive</b> (ZIP prüfen und entpacken), <b>password_hash / password_verify</b> (bcrypt), <b>Sessions</b>, <b>getimagesize</b> (Bildprüfung), <b>random_bytes</b> (Token, Dateinamen)</td></tr>
+      <tr><td><b>Frontend</b></td><td><b>Keins</b> (kein React, kein Bootstrap, kein jQuery)</td><td>Eigenes CSS mit Grid und Media Queries, eigenes kleines JavaScript</td></tr>
+      <tr><td><b>Tests</b></td><td>Kein Test-Framework wie PHPUnit oder pytest</td><td>Eigene Python-Programme mit <b>urllib</b> (Standardbibliothek); für T18 die Bibliothek <b>Selenium</b>, die echte Browser fernsteuert</td></tr>
+    </tbody>
+  </table>
+  <div class="merke teil-hass"><strong>Warum ohne Framework?</strong>
+    Apache mit PHP stellt das BFW schon bereit. In einer Projektwoche kann so jeder im Team jede Zeile erklären –
+    niemand muss erst ein Framework lernen. Es gibt keine fremden Abhängigkeiten, die man aktualisieren muss.</div>
+  <div class="merke teil-bergmann"><strong>Der Preis dafür – ehrlich sagen</strong>
+    Ein Framework bringt Routing, CSRF-Schutz und Templates mit automatischem Escaping schon mit. Wir haben das selbst gebaut
+    (<code>csrf.php</code>, <code>e()</code>) und mit Tests belegt (CSRF-Test, XSS-Test Z05). Für ein größeres Projekt mit vielen
+    Entwicklern wäre ein Framework wie Laravel oder Symfony die bessere Wahl.</div>
+
+  <!-- ===================================================== 4 -->
+  <h2 id="templates">4. Templates</h2>
+  <p><b>Template-Engine: keine</b> (kein Twig, kein Blade, kein Smarty). PHP ist selbst eine Template-Sprache:
+    HTML mit eingebetteten PHP-Stellen.</p>
+  <table>
+    <thead><tr><th>Was</th><th>Wie bei uns</th></tr></thead>
+    <tbody>
+      <tr><td><b>Seitenrahmen</b> (Layout)</td><td><code>src/layout.php</code> mit <code>seitenKopf()</code> und <code>seitenFuss()</code>: Logo, Menü, Meldungen, Fußzeile, <code>app.js</code>. Jede Seite ruft am Anfang <code>seitenKopf()</code> und am Ende <code>seitenFuss()</code> auf.</td></tr>
+      <tr><td><b>Werte ausgeben</b></td><td><code>&lt;?= e($kategorie['name']) ?&gt;</code> – <code>e()</code> maskiert mit <code>htmlspecialchars</code> (Schutz vor XSS)</td></tr>
+      <tr><td><b>Schleifen und Bedingungen</b></td><td>Alternative Schreibweise: <code>&lt;?php foreach ($kategorien as $k): ?&gt; … &lt;?php endforeach; ?&gt;</code></td></tr>
+      <tr><td><b>Kleine Bausteine</b></td><td><code>kachelBild()</code>, <code>csrfFeld()</code>, <code>anzahlText()</code> liefern fertige HTML-Stücke</td></tr>
+      <tr><td><b>Konfigurations-Vorlage</b></td><td><code>src/config.beispiel.php</code> → wird nach <code>src/config.php</code> kopiert. Die echte <code>config.php</code> steht in <code>.gitignore</code>.</td></tr>
+      <tr><td><b>Datenbank-Vorlage</b></td><td><code>sql/schema.sql</code> (Tabellen) und <code>sql/testdaten.sql</code> (4 Beispiel-Kategorien)</td></tr>
+      <tr><td><b>Vorlage von iSpring</b></td><td>Der HTML5-Player im Nugget-Paket kommt fertig von iSpring</td></tr>
+    </tbody>
+  </table>
+  <div class="merke teil-hoch"><strong>Ein Satz fürs Gespräch</strong>
+    „Wir haben keine Template-Engine. Den gemeinsamen Rahmen liefert <code>layout.php</code>, jede Ausgabe läuft durch <code>e()</code> –
+    das macht bei Twig das Auto-Escaping, bei uns machen wir es selbst.“</div>
+
+  <!-- ===================================================== 5 -->
+  <h2 id="verbindung">5. Wie alles miteinander verbunden ist</h2>
+  <div class="bild-svg">
+    <svg viewBox="0 0 860 420" role="img" aria-label="Architektur: Browser, Apache, PHP-Seiten, src, SQLite und Nugget-Ordner">
+      <defs>
+        <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="Segoe UI, sans-serif" font-size="14" fill="currentColor">
+        <!-- Browser -->
+        <rect x="20" y="30" width="190" height="110" rx="10" fill="none" stroke="#1E88E5" stroke-width="2.5"/>
+        <text x="115" y="58" text-anchor="middle" font-weight="700">Browser</text>
+        <text x="115" y="82" text-anchor="middle">Lernende: ohne Login</text>
+        <text x="115" y="102" text-anchor="middle">Admin: Session-Cookie</text>
+        <text x="115" y="122" text-anchor="middle">Chrome · Edge · Firefox</text>
+        <!-- Apache -->
+        <rect x="300" y="30" width="230" height="110" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="415" y="58" text-anchor="middle" font-weight="700">Apache-Webserver</text>
+        <text x="415" y="82" text-anchor="middle">DocumentRoot = public/</text>
+        <text x="415" y="102" text-anchor="middle">.htaccess-Regeln</text>
+        <text x="415" y="122" text-anchor="middle">nur im BFW-Netz</text>
+        <!-- Nuggets -->
+        <rect x="620" y="30" width="220" height="110" rx="10" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+        <text x="730" y="58" text-anchor="middle" font-weight="700">public/nuggets/{id}/</text>
+        <text x="730" y="82" text-anchor="middle">entpackte iSpring-Pakete</text>
+        <text x="730" y="102" text-anchor="middle">statische Dateien, kein PHP</text>
+        <text x="730" y="122" text-anchor="middle">im iframe von player.php</text>
+        <!-- PHP-Seiten -->
+        <rect x="300" y="190" width="230" height="90" rx="10" fill="none" stroke="#1E88E5" stroke-width="2.5"/>
+        <text x="415" y="216" text-anchor="middle" font-weight="700">PHP-Seiten (public/)</text>
+        <text x="415" y="240" text-anchor="middle">index · kategorie · player</text>
+        <text x="415" y="262" text-anchor="middle">admin/: Login, Formulare</text>
+        <!-- src -->
+        <rect x="20" y="300" width="250" height="100" rx="10" fill="none" stroke="#F57C00" stroke-width="2.5"/>
+        <text x="145" y="326" text-anchor="middle" font-weight="700">src/ (von außen unsichtbar)</text>
+        <text x="145" y="350" text-anchor="middle">start · auth · csrf · layout</text>
+        <text x="145" y="372" text-anchor="middle">kategorie · nugget · zip_pruefer</text>
+        <text x="145" y="392" text-anchor="middle">db() → PDO</text>
+        <!-- SQLite -->
+        <rect x="590" y="300" width="250" height="100" rx="10" fill="none" stroke="#F57C00" stroke-width="2.5"/>
+        <text x="715" y="326" text-anchor="middle" font-weight="700">daten/elearning.sqlite</text>
+        <text x="715" y="350" text-anchor="middle">admin · kategorie · nugget</text>
+        <text x="715" y="372" text-anchor="middle">eine Datei, WAL-Modus</text>
+        <text x="715" y="392" text-anchor="middle">.htaccess: Require all denied</text>
+      </g>
+      <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#pfeil)">
+        <path d="M210 72 H298"/>
+        <path d="M300 100 H212"/>
+        <path d="M530 85 H618"/>
+        <path d="M415 140 V188"/>
+        <path d="M330 280 L230 300"/>
+        <path d="M270 360 H588"/>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="12.5" fill="currentColor">
+        <text x="254" y="64" text-anchor="middle">Anfrage</text>
+        <text x="254" y="118" text-anchor="middle">HTML</text>
+        <text x="574" y="77" text-anchor="middle">Dateien</text>
+        <text x="425" y="168">*.php</text>
+        <text x="300" y="300">require</text>
+        <text x="430" y="352" text-anchor="middle">Prepared Statements</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3>Ablauf eines Seitenaufrufs (Technisches Handbuch 3.3)</h3>
+  <ol>
+    <li>Der Browser fragt z. B. <code>kategorie.php?id=3</code> an. Apache gibt die Anfrage an PHP weiter.</li>
+    <li>Jede Seite bindet als Erstes <code>src/start.php</code> ein: Einstellungen und alle Funktionen laden, Sicherheits-Header setzen, Fehlerbehandler einschalten.</li>
+    <li>Verwaltungsseiten rufen <code>adminPflicht()</code> auf. Ohne Login geht es zur Anmeldung.</li>
+    <li>Bei Formularen (POST) kommt zuerst <code>csrfPruefen()</code>.</li>
+    <li>Die Daten kommen über <code>db()</code> mit Prepared Statements aus der SQLite-Datei.</li>
+    <li><code>seitenKopf()</code> / <code>seitenFuss()</code> bauen den Rahmen, jede Ausgabe läuft durch <code>e()</code>.</li>
+    <li>Nach dem Speichern: Meldung in der Session merken und weiterleiten (<b>Post/Redirect/Get</b>), damit F5 nichts doppelt speichert.</li>
+  </ol>
+
+  <h3>Die wichtigsten Verbindungen</h3>
+  <table>
+    <thead><tr><th>Verbindung</th><th>Wie</th></tr></thead>
+    <tbody>
+      <tr><td>Browser ↔ Server</td><td>HTTP: GET zum Anzeigen (<code>?id=</code>), POST zum Speichern. Kein REST, kein AJAX – der Server schickt fertiges HTML.</td></tr>
+      <tr><td>PHP ↔ Datenbank</td><td>PDO mit SQLite-Treiber, eine Verbindung pro Seitenaufruf (<code>db()</code>), Fremdschlüssel per <code>PRAGMA foreign_keys = ON</code></td></tr>
+      <tr><td>Kategorie ↔ Nugget</td><td>1:n über <code>nugget.kategorie_id</code>, <code>ON DELETE RESTRICT</code>: Eine Kategorie mit Nuggets kann man nicht löschen</td></tr>
+      <tr><td>Datenbank ↔ Nugget-Ordner</td><td>Die Nugget-ID ist der Ordnername: <code>nuggets/7/index.html</code>. Darum Datenbank und Ordner immer zusammen sichern.</td></tr>
+      <tr><td>Plattform ↔ Lernmodul</td><td><code>player.php</code> zeigt das Nugget im <b>iframe</b>. Apache liefert die Dateien direkt aus – ohne PHP.</td></tr>
+      <tr><td>Admin ↔ Verwaltung</td><td>Session-Cookie <code>ELEARNING_ADMIN</code> nach dem Login. Lernende bekommen gar kein Cookie.</td></tr>
+      <tr><td>Team ↔ Code</td><td>Gemeinsames Git-Repository auf GitHub, Aufgaben nach Dateien verteilt (Autor steht im Dateikopf)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Upload eines Nuggets – der wichtigste Ablauf</h3>
+  <ol>
+    <li>Upload prüfen: Fehlercode, höchstens 200 MB, Endung <code>.zip</code>.</li>
+    <li>ZIP prüfen, <b>bevor</b> etwas entpackt wird: kein <code>../</code>, kein absoluter Pfad, keine verbotenen Endungen, höchstens 5.000 Dateien und 1 GB entpackt, <code>index.html</code> vorhanden.</li>
+    <li>In einen unsichtbaren Zwischenordner <code>_tmp_…</code> entpacken.</li>
+    <li>Transaktion starten → <code>INSERT</code> → neue ID → Zwischenordner in <code>nuggets/{id}</code> umbenennen → <code>commit</code>.</li>
+    <li>Geht irgendwo etwas schief: <code>rollBack</code>, Zwischenordner löschen, rote Meldung. <b>Nie ein halbes Nugget.</b></li>
+  </ol>
+
+  <!-- ===================================================== 6 -->
+  <h2 id="tests">6. Tests: wie, wann und was</h2>
+  <table>
+    <thead><tr><th>Frage</th><th>Antwort</th></tr></thead>
+    <tbody>
+      <tr><td><b>Wann?</b></td><td>Begleitend zur Implementierung (Systemtest 26.11.–01.12.2026). Nachtests am <b>26.11.</b>: echtes iSpring-Paket (T04, T11) und Browser-Test T18. <b>Letzter kompletter Lauf aller automatischen Tests: 01.12.2026.</b> Nach jeder Änderung laufen die Tests erneut (Regressionstest).</td></tr>
+      <tr><td><b>Was?</b></td><td>21 Testfälle <b>T01–T21</b> aus Lastenheft Kap. 11 und Anforderungsliste: Funktionen F-01 bis F-13, Sicherheit (T14, T15, CSRF, Zip Slip, XSS), Datenintegrität (T10, kein halbes Nugget), Browser (T18), Neuinstallation (T21).</td></tr>
+      <tr><td><b>Wie?</b></td><td><b>Automatisch:</b> drei Python-Programme bedienen die laufende Seite wie ein Browser – mit Session-Cookie, CSRF-Token und Datei-Upload – und prüfen die Antworten. <b>Manuell:</b> Sichtprüfung im Browser, Player durchklicken, echter iSpring-Export mit 23 Folien.</td></tr>
+      <tr><td><b>Womit?</b></td><td>Windows 11, XAMPP mit PHP 8.2.12, PHP-Entwicklungsserver <code>127.0.0.1:8150</code>, eigene <b>Testdatenbank</b> und eigener Testzugang. Chrome 158, Firefox 161, Edge 158. iSpring Free 11.3.2.</td></tr>
+      <tr><td><b>Ergebnis?</b></td><td><b>61 von 61</b> automatischen Prüfungen bestanden (37 Abnahme + 10 Zusatz + 14 Admin-Zugang). Testfälle: <b>20 bestanden, 1 offen</b> (T01 – der Testserver im BFW-Netz fehlt). <b>3 Fehler gefunden, 3 behoben.</b></td></tr>
+      <tr><td><b>Wer?</b></td><td>Bergmann: Testplan, Testprogramme, Durchführung, Testprotokoll. Die Testprogramme hat Claude (KI) mitgeschrieben – wir haben sie geprüft, ausgeführt und ausgewertet (erlaubt laut Lastenheft Kap. 9).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Die Testprogramme</h3>
+  <table>
+    <thead><tr><th>Datei</th><th>Was sie macht</th><th>Prüfungen</th></tr></thead>
+    <tbody>
+      <tr><td><code>testpakete.py</code></td><td>Baut Testpakete: gültige ZIPs und absichtlich kaputte (ohne <code>index.html</code>, mit <code>.php</code>, mit <code>../</code>, Textdatei als <code>.zip</code>, falsches Bild)</td><td>–</td></tr>
+      <tr><td><code>abnahmetest.py</code></td><td>Abnahmetests T02–T17</td><td>37</td></tr>
+      <tr><td><code>zusatztest.py</code></td><td>Unbekannter Benutzer, Hinweis nach Abmeldung, Sicherheits-Header, XSS-Schutz, Grenzen der Eingaben</td><td>10</td></tr>
+      <tr><td><code>passworttest.py</code></td><td>Admin-Zugang: Passwort ändern mit allen Fehlerfällen, Login-Sperre nach 3 Fehlversuchen</td><td>14</td></tr>
+      <tr><td><code>http_hilfe.py</code></td><td>Hilfsfunktionen: Anfragen wie ein Browser (Cookie, CSRF-Token, Upload)</td><td>–</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Fachbegriffe, die passen</h3>
+  <ul>
+    <li><b>Systemtest / Abnahmetest:</b> die ganze Anwendung gegen das Lastenheft prüfen.</li>
+    <li><b>Black-Box-Test:</b> Die Tests kennen den Code nicht, sie prüfen nur, was rauskommt.</li>
+    <li><b>Negativtest:</b> absichtlich Falsches eingeben (kaputtes ZIP, falsches Passwort) und die Fehlermeldung erwarten.</li>
+    <li><b>Sicherheitstest:</b> Zip Slip, PHP im ZIP, XSS im Kategorienamen, Formular ohne CSRF-Token.</li>
+    <li><b>Kompatibilitätstest:</b> T18 in drei Browsern (mit Selenium gesteuert, Bildschirmfotos als Nachweis).</li>
+    <li><b>Regressionstest:</b> nach jeder Änderung alles erneut laufen lassen.</li>
+  </ul>
+  <div class="merke teil-bergmann"><strong>Was wir nicht gemacht haben – ehrlich sagen</strong>
+    Keine Unit-Tests (z. B. mit PHPUnit), keinen Lasttest mit vielen Nutzern gleichzeitig, keinen Penetrationstest durch Externe.
+    Begründung: Das Lastenheft verlangt Abnahmetests, und die laufen über die echte Seite. Unit-Tests wären die nächste Ausbaustufe.</div>
+
+  <!-- ===================================================== 7 -->
+  <h2 id="ausfall">7. Was passiert bei einem Serverausfall?</h2>
+  <table>
+    <thead><tr><th>Fall</th><th>Was passiert</th><th>Warum (im Code)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Server oder Apache fällt aus</b></td><td>Die Seite ist nicht erreichbar, der Browser zeigt einen Verbindungsfehler. <b>Keine Daten gehen verloren.</b> Nach dem Neustart ist alles wieder da.</td><td>Datenbank, Nuggets und Bilder sind Dateien auf der Festplatte – nichts liegt nur im Arbeitsspeicher.</td></tr>
+      <tr><td><b>Absturz oder Strom weg mitten im Upload</b></td><td>Kein halbes Nugget. Die Datenbank ist danach wie vorher.</td><td>Ohne <code>commit</code> gilt die Transaktion nicht – SQLite verwirft sie beim nächsten Öffnen. Übrig bleiben kann höchstens ein unsichtbarer <code>_tmp_</code>-Ordner (per <code>.htaccess</code> gesperrt, kann gelöscht werden).</td></tr>
+      <tr><td><b>Fehler beim Ersetzen oder Löschen</b></td><td>Bei einem Fehler bleibt das alte Nugget erhalten. Nur bei einem harten Absturz genau zwischen zwei Schritten kann ein Ordner als <code>_alt_…</code> oder <code>_weg_…</code> liegen bleiben – dann benennt ihn die IT von Hand zurück.</td><td>Ordner werden erst umbenannt (<code>_alt_</code>, <code>_weg_</code>) und erst nach dem <code>commit</code> gelöscht. Klappt das Umbenennen nicht, holt der Code das alte Paket zurück und macht <code>rollBack</code>.</td></tr>
+      <tr><td><b>Unerwarteter Programmfehler</b></td><td>Nutzer sehen „Es ist ein Fehler aufgetreten“, Status 500. Kein Absturz der ganzen Seite.</td><td><code>set_exception_handler</code> in <code>start.php</code>: Details mit <code>error_log()</code> ins Server-Log. <code>DEBUG = false</code> – Angreifer sehen keine Pfade und kein SQL.</td></tr>
+      <tr><td><b>Zwei schreiben gleichzeitig</b></td><td>Der Zweite wartet kurz, dann klappt es. Lesen geht während des Schreibens weiter.</td><td><code>PRAGMA busy_timeout = 5000</code> (bis 5 s warten) und WAL-Modus. Bei uns schreibt sowieso nur ein Admin.</td></tr>
+      <tr><td><b>Docker-Paket stürzt ab</b></td><td>Der Container startet von selbst neu.</td><td><code>restart: unless-stopped</code> in <code>docker-compose.yml</code>, Daten in Docker-Volumes.</td></tr>
+      <tr><td><b>XAMPP mit der .bat-Datei</b></td><td>Fenster zu = Server aus. Neu starten mit Doppelklick.</td><td>Der PHP-Entwicklungsserver läuft nur, solange das Fenster offen ist – das ist zum Testen, nicht für den Betrieb.</td></tr>
+      <tr><td><b>Festplatte kaputt</b></td><td>Nur ein Backup hilft.</td><td>Sichern: <code>daten/elearning.sqlite</code> plus <code>public/nuggets/</code> und <code>public/uploads/kategorien/</code> – vom selben Zeitpunkt, weil die Nugget-ID der Ordnername ist. Das macht die BFW-IT.</td></tr>
+    </tbody>
+  </table>
+  <div class="merke achtung"><strong>Die ehrliche Schwachstelle</strong>
+    Es gibt nur <b>einen</b> Server: kein zweiter Server, kein automatisches Backup, keine Überwachung (Monitoring).
+    Fällt der Server aus, ist die Seite weg, bis er wieder läuft. Für eine interne Lernplattform ohne Pflichtdaten ist das vertretbar –
+    automatische Sicherung und Monitoring gehören in den Ausblick.</div>
+
+  <!-- ===================================================== 8 -->
+  <h2 id="sicherheit">8. Sicherheit: Wie kommt ein Angreifer nicht so einfach rein?</h2>
+  <p>Mehrere Schichten hintereinander – fällt eine aus, hält die nächste:</p>
+  <table>
+    <thead><tr><th>Angriff</th><th>Schutz</th><th>Wo</th><th>Nachweis</th></tr></thead>
+    <tbody>
+      <tr><td><b>Von außen ins Netz</b></td><td>Nur für das interne BFW-Netz gedacht, Firewall durch die BFW-IT; <code>noindex</code> für Suchmaschinen</td><td>Server, <code>layout.php</code></td><td>T01 (offen)</td></tr>
+      <tr><td><b>Dateien direkt aufrufen</b></td><td>Nur <code>public/</code> ist erreichbar. <code>src/</code>, <code>tools/</code>, <code>daten/</code> liegen außerhalb, <code>daten/</code> zusätzlich mit <code>Require all denied</code></td><td>Apache, <code>.htaccess</code></td><td>Installation Schritt 6</td></tr>
+      <tr><td><b>Passwort durchprobieren</b></td><td>Nur Hash (bcrypt), 0,5 s Pause pro Fehlversuch, nach 3 Fehlversuchen 10 Minuten gesperrt (Zähler in der Datenbank, nicht in der Session), gleiche Antwortzeit bei unbekanntem Namen, mindestens 10 Zeichen</td><td><code>auth.php</code>, <code>passwort.php</code></td><td>P12–P14, T06, T20</td></tr>
+      <tr><td><b>Session stehlen</b></td><td>Cookie <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> bei HTTPS, Strict Mode, neue Session-ID nach Login und Passwortwechsel, Abmeldung nach 60 Minuten</td><td><code>auth.php</code></td><td>Z02, Logout-Test</td></tr>
+      <tr><td><b>SQL-Injection</b></td><td>Prepared Statements mit Platzhaltern, echte statt emulierte</td><td><code>db.php</code> und alle Abfragen</td><td>Code-Durchsicht</td></tr>
+      <tr><td><b>XSS</b> (Skript einschleusen)</td><td>Jede Ausgabe durch <code>e()</code> = <code>htmlspecialchars</code>, dazu Content-Security-Policy</td><td><code>hilfen.php</code>, <code>start.php</code></td><td>Z05</td></tr>
+      <tr><td><b>CSRF</b> (gefälschtes Formular)</td><td>Geheimes Token in jedem Verwaltungs-Formular, geprüft mit <code>hash_equals</code>; Abmelden und Löschen nur per POST</td><td><code>csrf.php</code></td><td>CSRF-Test (Status 400)</td></tr>
+      <tr><td><b>Clickjacking</b></td><td><code>X-Frame-Options: SAMEORIGIN</code>, <code>frame-ancestors 'self'</code></td><td><code>start.php</code></td><td>Z03, Z10</td></tr>
+      <tr><td><b>Schadcode im ZIP</b></td><td>Verbotene Endungen (<code>.php</code>, <code>.exe</code>, <code>.htaccess</code> …), Trick „datei.php.“ erkannt, <code>.htaccess</code> schaltet PHP in <code>nuggets/</code> ab</td><td><code>zip_pruefer.php</code>, <code>.htaccess</code></td><td>T14, Z09</td></tr>
+      <tr><td><b>Zip Slip</b> (<code>../</code> im ZIP)</td><td>Jeder Pfad wird vor dem Entpacken geprüft: kein <code>..</code>, kein <code>/</code> am Anfang, kein Laufwerk</td><td><code>zip_pruefer.php</code></td><td>T14-b</td></tr>
+      <tr><td><b>ZIP-Bombe</b></td><td>Höchstens 5.000 Dateien und 1 GB entpackt, ZIP höchstens 200 MB</td><td><code>config.php</code>, <code>zip_pruefer.php</code></td><td>–</td></tr>
+      <tr><td><b>Falsches Bild</b> (z. B. umbenannte .exe)</td><td><code>getimagesize()</code> prüft den echten Inhalt, Zufallsname vom Server, Endung aus dem Bildtyp, höchstens 2 MB</td><td><code>bild_upload.php</code></td><td>T15</td></tr>
+      <tr><td><b>Fehlermeldungen ausnutzen</b></td><td>Keine technischen Details für Nutzer, nur im Server-Log</td><td><code>start.php</code></td><td>Z01</td></tr>
+      <tr><td><b>Werkzeuge im Browser aufrufen</b></td><td>Prüfung <code>PHP_SAPI</code>: nur auf der Kommandozeile, sonst 403</td><td><code>tools/</code></td><td>–</td></tr>
+      <tr><td><b>Zugangsdaten im Git</b></td><td><code>config.php</code>, Datenbank und Testzugang stehen in <code>.gitignore</code></td><td><code>.gitignore</code></td><td>–</td></tr>
+    </tbody>
+  </table>
+  <div class="merke achtung"><strong>Restrisiken – lieber selbst sagen, bevor gefragt wird</strong>
+    <ul>
+      <li><b>HTTPS</b> muss die BFW-IT einrichten. Das Cookie bekommt <code>Secure</code> dann automatisch.</li>
+      <li><b>JavaScript in den Nuggets:</b> iSpring-Pakete enthalten Skripte, die im Browser laufen. Darum lädt nur der Admin Pakete von bekannten Ausbildern hoch.</li>
+      <li><b>Kein zweiter Faktor</b> (2FA) beim Admin-Login.</li>
+      <li><b>Kein Penetrationstest</b> durch Externe.</li>
+    </ul></div>
+
+  <!-- ===================================================== 9 -->
+  <h2 id="nachfragen">9. Typische Nachfragen – erst selbst antworten, dann aufklappen</h2>
+
+  <h3>Sprachen, Frameworks, Templates</h3>
+  <div class="fragen">
+    <details class="teil-hass"><summary>Warum PHP und nicht C# oder Java?</summary><div>Das BFW hat Apache mit PHP schon. SQLite und ZipArchive sind in PHP eingebaut, es muss nichts zusätzlich installiert werden. Ohne Framework kann jeder im Team jede Zeile erklären.</div></details>
+    <details class="teil-hass"><summary>Warum SQLite und nicht MySQL?</summary><div>In Absprache mit dem Auftraggeber haben wir SQLite genommen, weil es einfacher und unkomplizierter ist: kein Datenbankserver, eine Datei, Sichern heißt Datei kopieren. Nachteil: Es kann immer nur einer gleichzeitig schreiben – bei uns schreibt nur ein Admin.</div></details>
+    <details class="teil-hoch"><summary>Ist das eine Single-Page-App?</summary><div>Nein. Es ist eine klassische serverseitige Webanwendung: Jede Seite kommt fertig als HTML vom Server. JavaScript ist nur eine kleine Hilfe, alles funktioniert auch ohne.</div></details>
+    <details class="teil-hoch"><summary>Wie habt ihr die Seite fürs Handy gemacht?</summary><div>Eigenes CSS: Die Kacheln stehen im CSS-Grid (<code>auto-fit</code>), Media Queries passen die Ansicht an. Beim Player gibt es „In neuem Tab öffnen“ für kleine Bildschirme.</div></details>
+    <details class="teil-bergmann"><summary>Was passiert, wenn jemand e() vergisst?</summary><div>Dann wäre an dieser Stelle XSS möglich. Darum prüft der Test Z05, dass ein Kategoriename mit <code>&lt;script&gt;</code> maskiert ausgegeben wird. Zusätzlich verbietet die Content-Security-Policy fremde Skripte. Eine Template-Engine mit Auto-Escaping wäre hier sicherer – ehrlich sagen.</div></details>
+  </div>
+
+  <h3>Verbindung und Aufbau</h3>
+  <div class="fragen">
+    <details class="teil-hass"><summary>Wie kommt ein Klick auf eine Kachel bis zur Datenbank?</summary><div>Der Link geht auf <code>kategorie.php?id=3</code>. Apache startet PHP, die Seite lädt <code>start.php</code>, liest die ID mit <code>zahlAusAnfrage()</code> (nur Ziffern), holt mit <code>nuggetsVonKategorie()</code> per Prepared Statement die Nuggets aus SQLite und gibt die Liste über <code>layout.php</code> und <code>e()</code> als HTML zurück.</div></details>
+    <details class="teil-hoch"><summary>Warum ein iframe für die Nuggets?</summary><div>Die Lernenden bleiben in der Plattform (Menü, Zurück-Link). Das iSpring-Paket läuft unverändert. F-12 war die Kann-Anforderung. Für kleine Bildschirme gibt es „In neuem Tab öffnen“.</div></details>
+    <details class="teil-hass"><summary>Warum heißen die Nugget-Ordner wie die ID?</summary><div>So ergibt sich der Startverweis direkt aus der Datenbank: <code>nuggets/{id}/index.html</code>. Kein Dateiname vom Benutzer landet im Pfad.</div></details>
+    <details class="teil-hoch"><summary>Wie habt ihr zu dritt am Code gearbeitet?</summary><div>Gemeinsames Repository auf GitHub. Die Aufgaben waren nach Dateien verteilt: Hoch Lernbereich und Layout, Hass Datenbank und Verwaltung, Bergmann Sicherheit und Tests. Jede Datei nennt im Kopf ihren Autor.</div></details>
+  </div>
+
+  <h3>Tests</h3>
+  <div class="fragen">
+    <details class="teil-bergmann"><summary>Woher wisst ihr, dass die Tests das Richtige prüfen?</summary><div>Jeder Test gehört zu einem Testfall aus dem Lastenheft (T02–T17) oder zu einer Anforderung (F-10, F-13). Die Tests haben echte Fehler gefunden (BOM-Zeichen, Anführungszeichen in <code>auth.php</code>). Und wir haben sie selbst gelesen, ausgeführt und ausgewertet.</div></details>
+    <details class="teil-bergmann"><summary>Die KI hat die Tests geschrieben – ist das nicht geschummelt?</summary><div>Der Einsatz von KI ist laut Lastenheft Kap. 9 erlaubt und in der Doku offen genannt. Wir haben den Code geprüft und verstanden. Lesson Learned: KI ist Werkzeug, kein Ersatz.</div></details>
+    <details class="teil-bergmann"><summary>Warum testen die Tests nicht gegen den echten Server?</summary><div>Die Tests laden Dateien hoch und löschen sie wieder – das darf man nur mit einer Testdatenbank machen. Mit der Umgebungsvariable <code>ELEARNING_URL</code> lassen sie sich auf den Testserver richten, sobald es ihn gibt.</div></details>
+    <details class="teil-bergmann"><summary>Was war der schwierigste Fehler?</summary><div>Der Login klappte nicht, obwohl das Passwort stimmte: PowerShell hat beim Weiterleiten ein unsichtbares BOM-Zeichen vor das Passwort gesetzt, das Tool hat es mitgespeichert. Jetzt entfernt <code>passwort_setzen.php</code> das Zeichen.</div></details>
+  </div>
+
+  <h3>Ausfall und Betrieb</h3>
+  <div class="fragen">
+    <details class="teil-hass"><summary>Kann die Datenbank kaputtgehen, wenn der Strom ausfällt?</summary><div>SQLite ist auf genau diesen Fall gebaut: Änderungen gelten erst mit <code>commit</code>, unfertige Transaktionen werden beim nächsten Öffnen verworfen. Gegen einen Plattenschaden hilft nur das Backup.</div></details>
+    <details class="teil-hass"><summary>Was passiert, wenn 100 Lernende gleichzeitig ein Nugget öffnen?</summary><div>Lesen geht in SQLite gleichzeitig, und die Nugget-Dateien liefert Apache direkt ohne PHP aus. Einen Lasttest haben wir nicht gemacht – ehrlich sagen. Für viele Schreibzugriffe wäre MySQL besser, die haben wir aber nicht.</div></details>
+    <details class="teil-hoch"><summary>Wie wird die Plattform installiert?</summary><div>Drei Wege: Docker (<code>docker compose up -d --build</code>), XAMPP mit <code>Plattform_starten.bat</code> oder auf dem BFW-Server: Ordner kopieren, DocumentRoot auf <code>public/</code>, <code>config.php</code> anlegen, Datenbank und Admin mit den Tools anlegen.</div></details>
+    <details class="teil-bergmann"><summary>Der Admin hat sein Passwort vergessen – was jetzt?</summary><div>Die BFW-IT setzt es auf dem Server neu: <code>php tools/passwort_setzen.php admin</code>. Das hebt auch die Login-Sperre auf. Bewusst kein „Passwort vergessen“ per E-Mail – das wäre eine zusätzliche Angriffsfläche.</div></details>
+  </div>
+
+  <h3>Sicherheit</h3>
+  <div class="fragen">
+    <details class="teil-bergmann"><summary>Was ist der Unterschied zwischen Hash und Verschlüsselung?</summary><div>Eine Verschlüsselung kann man mit dem Schlüssel wieder rückgängig machen, einen Hash nicht. <code>password_hash</code> nutzt bcrypt mit Salt. Beim Login wird das eingegebene Passwort mit <code>password_verify</code> gegen den Hash geprüft.</div></details>
+    <details class="teil-bergmann"><summary>Warum ist die Login-Sperre in der Datenbank und nicht in der Session?</summary><div>Die Session hängt am Cookie. Ein Angreifer löscht einfach sein Cookie und hätte wieder drei Versuche. In der Datenbank gilt die Sperre für den Benutzernamen, egal von wo.</div></details>
+    <details class="teil-bergmann"><summary>Was macht die Content-Security-Policy genau?</summary><div>Sie sagt dem Browser: Skripte, Bilder und Formulare nur von unserer eigenen Plattform (<code>default-src 'self'</code>), keine Plugins (<code>object-src 'none'</code>), niemand darf uns fremd einbetten (<code>frame-ancestors 'self'</code>). Selbst wenn Schadcode durchrutscht, darf er nichts von fremden Seiten nachladen.</div></details>
+    <details class="teil-bergmann"><summary>Kann ein Ausbilder über ein ZIP den Server übernehmen?</summary><div>PHP-Dateien und andere Serverskripte werden schon beim Prüfen abgewiesen. Selbst wenn eine durchrutschen würde: In <code>nuggets/</code> ist PHP per <code>.htaccess</code> abgeschaltet. Pfade mit <code>../</code> werden vor dem Entpacken erkannt (Zip Slip).</div></details>
+  </div>
+
+  <!-- ===================================================== 10 -->
+  <h2 id="fallen">10. Fallen in unseren eigenen Unterlagen</h2>
+  <p>Prüfer vergleichen Folien, Doku und Testprotokoll. Diese Stellen passen nicht ganz zusammen – vorher wissen, was man sagt:</p>
+  <table>
+    <thead><tr><th>Stelle</th><th>Was dort steht</th><th>Was man sagt</th></tr></thead>
+    <tbody>
+      <tr><td>Folie 4</td><td>„14 Anforderungen – alle umgesetzt“</td><td>13 umgesetzt. F-14 (Verwaltung für Ausbilder) hat der Auftraggeber gestrichen – es gibt nur einen Admin.</td></tr>
+      <tr><td>Folie 13</td><td>Zwei echte Fehler gefunden</td><td>Das Testprotokoll nennt drei: die zwei Code-Fehler plus die ausgeschaltete zip-Erweiterung in XAMPP (Einstellung, kein Code).</td></tr>
+      <tr><td>Zeitplan (Handbuch 2.1)</td><td>Systemtest 02.–03.12.</td><td>Das Testprotokoll sagt: begleitend zur Implementierung ab 26.11., letzter kompletter Lauf am 01.12. Sagen: „Der Zeitplan war der Plan – getestet haben wir schon während der Implementierung, das Testprotokoll zeigt die echten Daten.“</td></tr>
+      <tr><td>T01</td><td>offen</td><td>Kein Fehler: Für den Zugriff von einem zweiten Rechner fehlt noch der Testserver im BFW-Netz.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="knopf-zeile">
+    <a class="knopf primaer" href="quiz.html?v=2&amp;auswahl=technik">Jetzt die 48 Technik-Fragen im Quiz üben</a>
+  </div>
+</div>
+</main>
+<footer>BFW Nürnberg · Basisausbildung · E-Learning-Plattform</footer>
+<script src="fachgespraech.js?v=1"></script>
+</body>
+</html>
