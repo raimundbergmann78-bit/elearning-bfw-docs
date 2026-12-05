@@ -45,6 +45,14 @@
   .fg th, .fg td { padding: 6px 7px; }
 }
 
+/* Lernaudio (lernen.html) */
+.hoeren { list-style: none; padding: 0; display: grid; gap: 10px; }
+.hoeren li { background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 10px 14px; box-shadow: var(--schatten); }
+.hoeren-kopf { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.hoeren-kopf b { flex: 1; }
+.hoeren-kopf span { color: var(--grau); font-size: 14px; }
+.hoeren audio { width: 100%; }
+
 @media print {
   .kopfzeile, footer, .knopf-zeile, .zurueck { display: none; }
   .fragen details { break-inside: avoid; }
