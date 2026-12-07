@@ -12,7 +12,7 @@ Statische Vorschau der E-Learning-Plattform für die Basisausbildung am BFW Nür
 
 Seite: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/
 Abgabe: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/unterlagen.html
-Video: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/video.html
+Video: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/video.html (oben: neue Präsentation zu zweit, Hoch und Bergmann, mit Sprecher, Stand 07.12.2026)
 Quiz: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/quiz.html (nur Technik: quiz.html?auswahl=technik)
 Fachgespräch: https://raimundbergmann78-bit.github.io/elearning-bfw-docs/fachgespraech.html
 

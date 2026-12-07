@@ -25,8 +25,34 @@
   <div class="schmal">
     <a class="zurueck" href="index.html?v=3">← Zurück zur Übersicht</a>
     <h1>Projektpräsentation</h1>
-    <p class="unterzeile">E-Learning-Plattform BFW · Hoch, Hass, Bergmann</p>
+    <p class="unterzeile">E-Learning-Plattform BFW · Vortrag zu zweit: Hoch und Bergmann · Stand 07.12.2026</p>
 
+    <h2 id="zu-zweit">Neue Präsentation zu zweit – zum Lernen</h2>
+    <video id="videoZuZweit" class="video" controls playsinline preload="metadata" poster="assets/video-poster-zu-zweit.jpg">
+      <source src="assets/praesentation-zu-zweit.mp4?v=1" type="video/mp4">
+      Dein Browser kann das Video nicht abspielen.
+      <a href="assets/praesentation-zu-zweit.mp4">Video herunterladen</a>.
+    </video>
+    <p class="hinweis">17:21 Minuten · deutsch · zwei Stimmen, oben rechts steht, wer spricht.
+      Hauptteil 0:00–6:09: Folien 1–7 Hoch (Ausgangslage, Anforderungen, Planung, Wirtschaftlichkeit, Architektur),
+      Folien 8–14 Bergmann (drei Highlights, Sicherheit, Tests, Abnahme). Ab 6:09 die Zusatzfolien fürs Fachgespräch:
+      Code mit Platzhaltern, Login, CSRF, XSS, ZIP-Prüfung, Tests und die Fragen mit Antworten.</p>
+    <p><button type="button" class="knopf primaer" data-sprung="0">Hauptteil (ab 0:00)</button>
+       <button type="button" class="knopf" data-sprung="369">Zusatzfolien (ab 6:09)</button></p>
+    <p><a class="knopf" href="assets/praesentation-zu-zweit.mp4?v=1" download>Video herunterladen (MP4)</a>
+       <a class="knopf" href="assets/praesentation-zu-zweit.pptx?v=1" download>PowerPoint zu zweit (mit Sprechertext)</a></p>
+    <p class="hinweis">In der PowerPoint steht im Sprechertext jeder Folie, wer spricht, bei den Zusatzfolien, wer antwortet.</p>
+    <script>
+      document.querySelectorAll("[data-sprung]").forEach(function (knopf) {
+        knopf.addEventListener("click", function () {
+          var v = document.getElementById("videoZuZweit");
+          v.currentTime = Number(knopf.dataset.sprung);
+          v.play();
+        });
+      });
+    </script>
+
+    <h2>Alte Version zu dritt (05.12.2026)</h2>
     <video class="video" controls playsinline preload="metadata" poster="assets/video-poster.jpg">
       <source src="abgabe/05_Praesentation/12_Praesentationsvideo_Hoch_Hass_Bergmann.mp4?v=11" type="video/mp4">
       Dein Browser kann das Video nicht abspielen.
