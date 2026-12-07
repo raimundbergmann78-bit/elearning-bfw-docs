@@ -26,13 +26,15 @@
 <div class="schmal fg">
   <a class="zurueck" href="index.html?v=3">← Zurück zur Übersicht</a>
   <h1>Hören &amp; Lernen – das ganze Projekt</h1>
-  <p class="unterzeile">E-Learning-Plattform BFW · Hoch, Hass, Bergmann · Stand 05.12.2026</p>
+  <p class="unterzeile">E-Learning-Plattform BFW · Präsentation zu zweit: Hoch und Bergmann · Stand 07.12.2026</p>
 
   <div class="merke">
     <strong>So lernst du damit</strong>
-    Alles, was in Präsentation, Zusatzfolien, Fachgespräch, Quiz und Code-Erklärung steht – zum Anhören.
+    Alles, was in Präsentation, Zusatzfolien, Fachgespräch, Quiz und Code-Erklärung steht – zum Anhören, neu für die Präsentation zu zweit.
     Bei Fragen kommt nach der Frage eine Pause: <b>erst selbst laut antworten</b>, dann die Antwort hören.
-    <b>Sport:</b> Männerstimme, etwas schneller, kurze Pausen. <b>Nacht:</b> ruhige Frauenstimme, langsamer, lange Pausen,
+    <b>Zwei Stimmen:</b> Was Hoch vorträgt oder beantwortet, spricht eine Stimme, was Bergmann übernimmt, eine zweite.
+    Die Themen von Hass übernimmt Hoch.
+    <b>Sport:</b> Männerstimmen, etwas schneller, kurze Pausen. <b>Nacht:</b> ruhige Frauenstimmen, langsamer, lange Pausen,
     die Merksätze am Ende zweimal.
   </div>
 
@@ -61,19 +63,19 @@
 <script>
 // Kapitel und Dauer (Minuten) – Dateien liegen in audio/sport/ und audio/nacht/
 const KAPITEL = [
-  ["01", "Das Projekt einfach erklärt"], ["02", "Die Projektpräsentation, Folie für Folie"],
+  ["01", "Das Projekt einfach erklärt"], ["02", "Die Präsentation zu zweit, Folie für Folie"],
   ["03", "Zusatzfolien für die Fragerunde"], ["04", "Fachgespräch Technik"], ["05", "Typische Nachfragen (mit Pausen)"],
   ["06", "Alle Quizfragen mit Erklärung"], ["07", "Der Code, Datei für Datei"], ["08", "Merksätze"]
 ];
 const DAUER = {
-  sport: [13, 9, 12, 20, 15, 40, 37, 3],
-  nacht: [19, 12, 17, 28, 23, 61, 52, 10]
+  sport: [14, 7, 12, 20, 15, 41, 37, 4],
+  nacht: [19, 10, 18, 28, 23, 62, 52, 11]
 };
 for (const [art, id] of [["sport", "listeSport"], ["nacht", "listeNacht"]]) {
   document.getElementById(id).innerHTML = KAPITEL.map(([nr, name], i) =>
     `<li><div class="hoeren-kopf"><b>${name}</b><span>${DAUER[art][i] ? DAUER[art][i] + " min" : ""}</span>` +
-    `<a href="audio/${art}/${nr}.mp3" download>MP3</a></div>` +
-    `<audio controls preload="none" src="audio/${art}/${nr}.mp3"></audio></li>`).join("");
+    `<a href="audio/${art}/${nr}.mp3?v=2" download>MP3</a></div>` +
+    `<audio controls preload="none" src="audio/${art}/${nr}.mp3?v=2"></audio></li>`).join("");
 }
 </script>
 </body>
