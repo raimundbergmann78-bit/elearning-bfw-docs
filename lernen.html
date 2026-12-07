@@ -74,8 +74,8 @@ const DAUER = {
 for (const [art, id] of [["sport", "listeSport"], ["nacht", "listeNacht"]]) {
   document.getElementById(id).innerHTML = KAPITEL.map(([nr, name], i) =>
     `<li><div class="hoeren-kopf"><b>${name}</b><span>${DAUER[art][i] ? DAUER[art][i] + " min" : ""}</span>` +
-    `<a href="audio/${art}/${nr}.mp3?v=2" download>MP3</a></div>` +
-    `<audio controls preload="none" src="audio/${art}/${nr}.mp3?v=2"></audio></li>`).join("");
+    `<a href="audio/${art}/${nr}.mp3?v=3" download>MP3</a></div>` +
+    `<audio controls preload="none" src="audio/${art}/${nr}.mp3?v=3"></audio></li>`).join("");
 }
 </script>
 </body>
